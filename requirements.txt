@@ -1,0 +1,8 @@
+fastapi
+httpx
+jinja2
+openai>=3.13.0
+pytest
+python-dotenv
+python-multipart
+uvicorn[standard]

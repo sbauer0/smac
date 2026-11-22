@@ -1,0 +1,405 @@
+:root {
+  color-scheme: dark;
+  --bg: #151617;
+  --surface: #202122;
+  --surface-hover: #292a2c;
+  --text: #f1f1ef;
+  --muted: #999b9e;
+  --subtle: #6f7175;
+  --line: #353638;
+  --focus: #b9c3d3;
+  --button-text: #171819;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  color: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+}
+
+.brand-subtitle {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+.workspace {
+  width: min(100% - 40px, 850px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 96px 0 28px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 32px;
+}
+
+.result-panel {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.empty-state {
+  min-height: 45vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.empty-state h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 29px);
+  line-height: 1.25;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+
+.empty-state p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.response {
+  padding: 22px 0 56px;
+}
+
+.response-label {
+  margin-bottom: 18px;
+  color: var(--subtle);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.response-content {
+  color: #e6e6e3;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.response-content p {
+  margin: 0 0 1em;
+}
+
+.response-content p:last-child {
+  margin-bottom: 0;
+}
+
+.composer {
+  position: sticky;
+  z-index: 5;
+  bottom: 22px;
+  width: 100%;
+  padding: 10px 12px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.3);
+}
+
+.composer:focus-within {
+  border-color: #4e5053;
+}
+
+.attachments {
+  max-height: 120px;
+  overflow-y: auto;
+  margin: 0 2px 6px;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.attachment {
+  min-width: 0;
+  max-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px 6px 10px;
+  background: #2a2b2d;
+  border-radius: 8px;
+  color: #d6d6d3;
+  font-size: 12px;
+}
+
+.attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-size {
+  flex: none;
+  color: var(--subtle);
+  font-size: 10px;
+}
+
+.remove-file {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remove-file:hover {
+  background: #393a3c;
+  color: var(--text);
+}
+
+#prompt {
+  width: 100%;
+  min-height: 44px;
+  max-height: 220px;
+  display: block;
+  resize: none;
+  overflow-y: auto;
+  padding: 9px 7px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+#prompt::placeholder {
+  color: #85878a;
+}
+
+.composer-footer,
+.composer-tools {
+  display: flex;
+  align-items: center;
+}
+
+.composer-footer {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.composer-tools {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.quiet-button,
+.compact-control {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #c7c7c4;
+  font-size: 12px;
+}
+
+.quiet-button {
+  gap: 6px;
+  padding: 0 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quiet-button svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.quiet-button:hover,
+.compact-control:hover {
+  background: var(--surface-hover);
+}
+
+.compact-control {
+  gap: 4px;
+  padding-left: 10px;
+}
+
+.compact-control span {
+  color: var(--muted);
+}
+
+.compact-control select {
+  height: 100%;
+  padding: 0 8px 0 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.compact-control option {
+  background: var(--surface);
+}
+
+.send-button {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--button-text);
+  cursor: pointer;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #d8d8d4;
+}
+
+.send-button:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
+.send-button svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    height: 56px;
+    padding: 0 18px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .workspace {
+    width: calc(100% - 24px);
+    padding: 72px 0 12px;
+    gap: 18px;
+  }
+
+  .composer {
+    bottom: 10px;
+    border-radius: 15px;
+  }
+
+  .composer-footer {
+    align-items: flex-end;
+  }
+
+  .empty-state {
+    min-height: 40vh;
+  }
+
+  .empty-state p {
+    max-width: 290px;
+  }
+
+  .attachment {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

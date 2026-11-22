@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Start SMAC
+Terminal=true
+Exec=/home/sBa/Desktop/smac-review/smac/start.sh
+Icon=utilities-terminal

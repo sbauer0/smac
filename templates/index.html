@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SMAC multi-agent workspace">
+    <title>SMAC</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-name">SMAC</span>
+          <span class="brand-subtitle">Multi-Agent Consensus</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="result-panel" id="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="empty-state" id="empty-state">
+            <h1>What can we work through?</h1>
+            <p>Ask a question, explore an idea, or bring in files for context.</p>
+          </div>
+          <article class="response" id="response" hidden>
+            <div class="response-label" id="response-label">Result</div>
+            <div class="response-content" id="response-content"></div>
+          </article>
+        </section>
+
+        <form class="composer" id="composer" novalidate>
+          <div class="attachments" id="attachments" hidden>
+            <div class="attachment-list" id="attachment-list"></div>
+          </div>
+
+          <label class="sr-only" for="prompt">Task</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="1"
+            placeholder="What would you like the agents to work on?"
+            aria-describedby="composer-hint"
+          ></textarea>
+
+          <div class="composer-footer">
+            <div class="composer-tools">
+              <input id="file-input" name="files" type="file" multiple hidden>
+              <button class="quiet-button" id="choose-file" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Choose file
+              </button>
+
+              <label class="compact-control" for="model-select">
+                <span>Model</span>
+                <select id="model-select" name="model" aria-label="Model"></select>
+              </label>
+
+              <label class="compact-control" for="effort-select">
+                <span>Effort</span>
+                <select id="effort-select" name="effort" aria-label="Reasoning effort"></select>
+              </label>
+
+              <label class="compact-control" for="agent-count">
+                <span>Agents</span>
+                <select id="agent-count" name="agent_count" aria-label="Number of agents">
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5" selected>5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </label>
+            </div>
+
+            <span class="sr-only" id="composer-hint">Press Enter to submit or Shift plus Enter for a new line.</span>
+            <button class="send-button" id="send-button" type="submit" aria-label="Submit task" disabled>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+  </body>
+</html>
