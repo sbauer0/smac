@@ -2,5 +2,5 @@
 Type=Application
 Name=Start SMAC
 Terminal=true
-Exec=/home/sBa/Desktop/smac-review/smac/start.sh
+Exec=sh -c "launcher=\\$1; case \\$launcher in file://*) launcher=\\${launcher#file://} ;; esac; launcher=\\$(readlink -f -- \\"\\$launcher\\"); cd -- \\"\\$(dirname -- \\"\\$launcher\\")\\" && exec ./start.sh" launcher %k
 Icon=utilities-terminal
