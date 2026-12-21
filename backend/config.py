@@ -11,18 +11,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 MODEL_CONFIG = {
-    "gpt-6-astra": {
+    "gpt-6.3-astra": {
         "efforts": ["low", "medium", "high", "xhigh", "max"],
     },
-    "gpt-6.1-sol": {
+    "gpt-6.2-sol": {
         "efforts": ["low", "medium", "high", "xhigh", "max"],
+    },
+    "gpt-6.1-terra": {
+        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
     },
     "gpt-6-luna": {
         "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
     },
 }
 
-DEFAULT_MODEL = "gpt-6.1-sol"
+DEFAULT_MODEL = "gpt-6.2-sol"
 DEFAULT_EFFORT = "medium"
 DEFAULT_AGENT_COUNT = 5
 MIN_AGENT_COUNT = 2
